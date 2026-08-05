@@ -247,3 +247,22 @@ Mục tiêu không chỉ là pipeline chạy xong, mà phải có bằng chứng
 - [ ] Chứng minh được before/corrupted/repaired bằng số liệu
 - [ ] Không có API key hoặc `.env` trong Git
 - [ ] Đã đối chiếu [Rubric.md](Rubric.md)
+
+## 9. Airflow Orchestration
+
+Dự án hỗ trợ điều phối pipeline qua Apache Airflow (TaskFlow API):
+
+- **Smoke DAG**: `day10_airflow_smoke_test` (Kiểm tra môi trường)
+- **Baseline DAG**: `day10_baseline_pipeline` (Chạy baseline pipeline end-to-end)
+- **Corruption & Repair DAG**: `day10_corruption_repair_pipeline` (Chạy corruption, impact evaluation và repair flow)
+
+Hướng dẫn cài đặt chi tiết và chạy Airflow local xem tại [docs/AIRFLOW_SETUP.md](docs/AIRFLOW_SETUP.md).
+
+```bash
+export AIRFLOW_HOME="$PWD/airflow"
+export AIRFLOW__CORE__LOAD_EXAMPLES=False
+airflow dags test day10_airflow_smoke_test 2026-08-05
+airflow dags test day10_baseline_pipeline 2026-08-05
+airflow dags test day10_corruption_repair_pipeline 2026-08-05
+```
+
