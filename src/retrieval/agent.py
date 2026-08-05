@@ -2,7 +2,17 @@ from __future__ import annotations
 
 from typing import Any
 
-from langchain.agents import create_agent
+try:
+    from langchain.agents import create_agent
+except ImportError:
+    try:
+        from langchain.agents import create_react_agent as create_agent
+    except ImportError:
+        try:
+            from langchain.agents import create_tool_calling_agent as create_agent
+        except ImportError:
+            create_agent = None
+
 from langchain.tools import tool
 
 from core.config import Settings

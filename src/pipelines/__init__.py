@@ -1,2 +1,41 @@
 from .corruption_flow import main as run_corruption_flow
 from .phase1 import main as run_phase1
+from .tasks import (
+    build_baseline_index,
+    build_corrupted_index,
+    build_repaired_index,
+    check_baseline_quality,
+    check_corrupted_quality,
+    check_repaired_quality,
+    clean_raw_data,
+    corrupt_dataset,
+    evaluate_baseline,
+    evaluate_corrupted,
+    evaluate_repaired,
+    generate_baseline_report,
+    generate_comparison_report,
+    ingest_raw_data,
+    prepare_evaluation_set,
+    repair_dataset_from_raw,
+)
+
+__all__ = [
+    "run_phase1",
+    "run_corruption_flow",
+    "ingest_raw_data",
+    "clean_raw_data",
+    "build_baseline_index",
+    "prepare_evaluation_set",
+    "evaluate_baseline",
+    "check_baseline_quality",
+    "generate_baseline_report",
+    "corrupt_dataset",
+    "build_corrupted_index",
+    "evaluate_corrupted",
+    "check_corrupted_quality",
+    "repair_dataset_from_raw",
+    "build_repaired_index",
+    "evaluate_repaired",
+    "check_repaired_quality",
+    "generate_comparison_report",
+]
