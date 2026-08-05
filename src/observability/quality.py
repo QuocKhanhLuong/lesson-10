@@ -51,7 +51,8 @@ def run_data_quality_checks(df: pd.DataFrame, settings: Settings, report_name: s
 
         duplicate_ids = int(paper_ids[paper_ids != ""].duplicated().sum())
         short_summaries = int((summaries.str.len() < 80).sum())
-        stale_rows = int((age_days > settings.freshness_threshold_days).fillna(True).sum())
+        stale_mask = age_days.isna() | (age_days > settings.freshness_threshold_days)
+        stale_rows = int(stale_mask.sum())
         stale_ratio = stale_rows / total_rows if total_rows else 1.0
 
         checks = [
