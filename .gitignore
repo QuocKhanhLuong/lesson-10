@@ -2,9 +2,18 @@ solution/
 .env
 lab.txt
 .venv/
+.venv-airflow/
 src/*.egg-info/
 lab/
 **/__pycache__/
 
 .DS_Store
 **/.DS_Store
+
+airflow/logs/*
+!airflow/logs/.gitkeep
+airflow/plugins/__pycache__/
+airflow/dags/__pycache__/
+airflow.db
+airflow.cfg
+standalone_admin_password.txt
